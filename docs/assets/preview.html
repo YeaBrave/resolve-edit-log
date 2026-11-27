@@ -3,20 +3,38 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>达芬奇剪辑记录 — 演示动画</title>
+  <title>达芬奇剪辑记录 — 产品演示</title>
+  <link rel="stylesheet" href="timeline-preview.css"/>
   <style>
     :root { color-scheme: light dark; }
     body { margin: 0; background: #f3eee4; color: #1a1612; font: 16px/1.55 ui-sans-serif, system-ui, sans-serif; }
     @media (prefers-color-scheme: dark) {
       body { background: #161412; color: #ece6da; }
-      p, figcaption { color: #b7b0a4 !important; }
+      p, figcaption, .note, .rule-label { color: #b7b0a4 !important; }
     }
     main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 72px; }
     h1 { font-size: 28px; font-weight: 650; margin: 0 0 4px; letter-spacing: 0.02em; }
+    h2 { font-size: 20px; font-weight: 650; margin: 40px 0 12px; }
     .sub { margin: 0 0 12px; font-size: 16px; color: #6b6458; }
     .lang { margin: 0 0 20px; font-size: 14px; }
     .lang a { color: inherit; }
     p { color: #4a453c; margin: 0 0 8px; }
+    .note { color: #6b6458; font-size: 14px; margin: 0 0 16px; }
+    .rule-label { min-height: 1.4em; margin: 10px 0 12px; color: #6b6458; font-size: 13px; }
+    .rule-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+    .rule-buttons button {
+      border: 1px solid rgba(26,22,18,0.16);
+      border-radius: 999px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    @media (prefers-color-scheme: dark) {
+      .rule-buttons button { background: #221f1c; border-color: rgba(236,230,218,0.16); color: #ece6da; }
+    }
     figure { margin: 32px 0; }
     object, img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(26,22,18,0.08); background: #faf7f1; }
     figcaption { margin-top: 10px; color: #6b6458; font-size: 14px; }
@@ -25,10 +43,43 @@
 <body>
   <main>
     <h1>达芬奇剪辑记录</h1>
-    <p class="sub">DaVinci Edit Log — Demo</p>
+    <p class="sub">DaVinci Edit Record — Demo</p>
     <p class="lang"><a href="../../README.md">中文自述</a> · <a href="../../README.en.md">English</a></p>
-    <p>这四张动画按插件真实计数规则回放时间线快照，用来说明有效操作、今日里程、心流加力和空闲暂停。用浏览器打开本页即可循环播放。这不是达芬奇现场录屏。回放记录见 <a href="../demo/scoring-run-summary.json">scoring-run-summary.json</a>。</p>
-    <p>These four animations replay constructed timeline snapshots through the plugin’s real scoring rules. They are not a live DaVinci Resolve recording.</p>
+    <p>中间这条预览时间线会自己循环走动。点击或拖动播放头，也可以用方向键微调，会从产品词库里打乱后弹出一句旁白。下面的按钮可以预览心流、里程节点和彩蛋的固定文案。这是按插件真实样式和规则做的交互预览，不是达芬奇现场录屏。今日里程数字来自下方的计数规则回放，界面按产品规则显示为 22 米。</p>
+    <p class="note">This preview reuses the plugin’s real timeline styles, playhead-copy bank, and playback / toast rules. It is not a live DaVinci Resolve recording, and it does not load the official Workflow Integration bridge.</p>
+
+    <div class="product-preview fixed-scale-ui">
+      <div id="progressRing" class="edit-meter" style="--playback-progress: 0%; --playback-scale: 0">
+        <div class="meter-screen">
+          <div class="meter-copy">
+            <div class="meter-label">今日里程</div>
+            <div id="distanceValue" class="distance-value">22米</div>
+            <div id="narrativeText" class="distance-subtitle">相当于在时间线上修了22米的路</div>
+          </div>
+          <div id="timelineScrubber" class="timeline-visual" role="slider" aria-label="预览时间线播放头" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="timeline-base"></span>
+            <span class="timeline-progress"></span>
+            <span class="timeline-playhead"></span>
+            <span id="timelineToast" class="timeline-toast" aria-live="polite"></span>
+            <span class="clip clip-a"></span>
+            <span class="clip clip-b"></span>
+            <span class="clip clip-c"></span>
+            <span class="clip clip-d"></span>
+            <span class="clip clip-e"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="ruleLabel" class="rule-label">计数回放中的今日里程（约 21.8167 米，界面显示为 22 米）</p>
+    <div class="rule-buttons">
+      <button type="button" data-rule-demo="flow-enter">心流入场</button>
+      <button type="button" data-rule-demo="flow-exit">心流离场</button>
+      <button type="button" data-rule-demo="milestone">里程节点</button>
+      <button type="button" data-rule-demo="egg">彩蛋</button>
+    </div>
+
+    <h2>计数规则回放</h2>
+    <p>下面四张动画按插件真实计数规则回放时间线快照，用来说明有效操作、今日里程、心流加力和空闲暂停。用浏览器打开本页即可循环播放。这不是达芬奇现场录屏。回放记录见 <a href="../demo/scoring-run-summary.json">scoring-run-summary.json</a>。</p>
     <figure>
       <object data="valid-edit.svg" type="image/svg+xml">valid-edit</object>
       <figcaption>有效操作：1 帧微调落在同一 3 帧舍入格里不计分；12 帧修剪、加片段、加标记，以及播放头跳转 8 秒，稳定后各记 0.5 米。播放头移动 0.1 秒不计。</figcaption>
@@ -46,5 +97,7 @@
       <figcaption>5 分钟无活动后工作时长暂停在 365 秒；播放头移动 1 秒后退出静默，工作时长继续到 367 秒。</figcaption>
     </figure>
   </main>
+  <script src="playhead-copy.js"></script>
+  <script src="timeline-preview.js"></script>
 </body>
 </html>

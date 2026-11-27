@@ -7,3 +7,6 @@ __pycache__/
 *.node
 dist/
 build/
+_preview_check/
+
+docs/promo/*.png

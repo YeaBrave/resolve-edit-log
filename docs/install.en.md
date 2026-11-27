@@ -45,7 +45,7 @@ Quit DaVinci Resolve completely. Copy the entire `plugin/com.shortvideo.odometer
 Workspace > Workflow Integration > 剪辑里程表
 ```
 
-The English title on the plugin is “Edit Log” / “DaVinci Edit Log”. The menu label follows the plugin manifest.
+The public English name is DaVinci Edit Record. The plugin window and the Resolve menu both use the name in the manifest:「剪辑里程表」.
 
 
 ## 3. Opening the unsigned macOS disk image
