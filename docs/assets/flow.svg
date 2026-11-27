@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Flow bonus</title>
+  <desc id="d3">The 30th valid operation in a 5-minute window enters flow. That operation and the next one are scored at 0.6 meters, which is 0.5 times 1.2. Working minutes are not multiplied.</desc>
+  <style>
+    .bg { fill: #f6f4ef; }
+    .card { fill: #fff; stroke: #d9d4c8; stroke-width: 1; }
+    .kicker { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #7a7266; letter-spacing: 0.08em; }
+    .title { font: 700 22px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; }
+    .label { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #6b6458; }
+    .body { font: 500 15px ui-sans-serif, system-ui, sans-serif; fill: #4a453c; }
+    .num { font: 700 36px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; font-variant-numeric: tabular-nums; }
+    .num-sm { font: 700 22px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; font-variant-numeric: tabular-nums; }
+    .unit { font: 600 16px ui-sans-serif, system-ui, sans-serif; fill: #1a7a72; }
+    .ok { fill: #1a7a72; }
+    .skip-fill { fill: #fdecea; stroke: #f0b0aa; }
+    .ok-fill { fill: #e7f6f4; stroke: #8dcbab; }
+    .teal-fill { fill: #e7f6f4; stroke: #1a7a72; }
+    .note { font: 500 13px ui-sans-serif, system-ui, sans-serif; fill: #6b6458; }
+    .chip-text { font: 700 16px ui-sans-serif, system-ui, sans-serif; }
+    .foot { font: 500 12px ui-sans-serif, system-ui, sans-serif; fill: #8a8378; }
+    .fade { opacity: 0; animation: fade 0.6s ease forwards; }
+    .pulse { animation: pulse 1.8s ease infinite; }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(0.92); } 20%,100% { opacity: 1; transform: scale(1); } }
+
+    .s29 { animation: fade 0.5s ease 0.2s forwards; opacity: 0; }
+    .s30 { animation: fade 0.5s ease 1.6s forwards; opacity: 0; }
+    .s31 { animation: fade 0.5s ease 3.0s forwards; opacity: 0; }
+    .glow { animation: pulse 1.8s ease 1.6s infinite; }
+  </style>
+  <rect class="bg" width="960" height="420" rx="20"/>
+  <text class="kicker" x="48" y="42">DAVINCI EDIT LOG</text>
+  <text class="title" x="48" y="74">心流：5 分钟内第 30 次有效操作后，操作里程 × 1.2</text>
+
+  <g class="s29">
+    <rect class="card" x="48" y="110" width="272" height="200" rx="16"/>
+    <text class="label" x="72" y="146">第 29 次</text>
+    <text class="num" x="72" y="210">+0.5</text>
+    <text class="unit" x="72" y="240">米 · 尚未心流</text>
+    <text class="note" x="72" y="276">操作里程 14.5 米</text>
+  </g>
+  <g class="s30">
+    <rect class="teal-fill glow" x="344" y="110" width="272" height="200" rx="16"/>
+    <text class="label" x="368" y="146">第 30 次 · 进入心流</text>
+    <text class="num" x="368" y="210" fill="#1a7a72">+0.6</text>
+    <text class="unit" x="368" y="240">米 · 0.5 × 1.2</text>
+    <text class="note" x="368" y="276">操作里程 15.1 米</text>
+  </g>
+  <g class="s31">
+    <rect class="teal-fill" x="640" y="110" width="272" height="200" rx="16"/>
+    <text class="label" x="664" y="146">第 31 次 · 仍在心流</text>
+    <text class="num" x="664" y="210" fill="#1a7a72">+0.6</text>
+    <text class="unit" x="664" y="240">米</text>
+    <text class="note" x="664" y="276">操作里程 15.7 米；工作分钟不乘 1.2</text>
+  </g>
+  <text class="foot" x="48" y="400">按插件真实计数规则回放时间线快照，不是达芬奇现场录屏。Replay of the plugin scoring rules, not a live Resolve recording.</text>
+</svg>

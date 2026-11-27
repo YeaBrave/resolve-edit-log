@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Valid edits</title>
+  <desc id="d1">A 1-frame tweak in the same 3-frame snap bucket is not scored. A 12-frame trim, adding a clip or marker, and an 8-second playhead jump each score 0.5 meters after the timeline settles. A 0.1-second playhead move is ignored.</desc>
+  <style>
+    .bg { fill: #f6f4ef; }
+    .card { fill: #fff; stroke: #d9d4c8; stroke-width: 1; }
+    .kicker { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #7a7266; letter-spacing: 0.08em; }
+    .title { font: 700 22px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; }
+    .label { font: 600 13px ui-sans-serif, system-ui, sans-serif; fill: #6b6458; }
+    .body { font: 500 15px ui-sans-serif, system-ui, sans-serif; fill: #4a453c; }
+    .num { font: 700 36px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; font-variant-numeric: tabular-nums; }
+    .num-sm { font: 700 22px ui-sans-serif, system-ui, sans-serif; fill: #1f1b16; font-variant-numeric: tabular-nums; }
+    .unit { font: 600 16px ui-sans-serif, system-ui, sans-serif; fill: #1a7a72; }
+    .ok { fill: #1a7a72; }
+    .skip-fill { fill: #fdecea; stroke: #f0b0aa; }
+    .ok-fill { fill: #e7f6f4; stroke: #8dcbab; }
+    .teal-fill { fill: #e7f6f4; stroke: #1a7a72; }
+    .note { font: 500 13px ui-sans-serif, system-ui, sans-serif; fill: #6b6458; }
+    .chip-text { font: 700 16px ui-sans-serif, system-ui, sans-serif; }
+    .foot { font: 500 12px ui-sans-serif, system-ui, sans-serif; fill: #8a8378; }
+    .fade { opacity: 0; animation: fade 0.6s ease forwards; }
+    .pulse { animation: pulse 1.8s ease infinite; }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(0.92); } 20%,100% { opacity: 1; transform: scale(1); } }
+
+    .a1 { animation: fade 0.5s ease 0.2s forwards; opacity: 0; }
+    .a2 { animation: fade 0.5s ease 1.4s forwards; opacity: 0; }
+    .a3 { animation: fade 0.5s ease 2.6s forwards; opacity: 0; }
+    .stamp { animation: pop 8s ease 1.0s infinite; transform-origin: 250px 250px; }
+    .stamp2 { animation: pop 8s ease 3.2s infinite; transform-origin: 730px 250px; }
+  </style>
+  <rect class="bg" width="960" height="420" rx="20"/>
+  <text class="kicker" x="48" y="42">DAVINCI EDIT LOG</text>
+  <text class="title" x="48" y="74">有效操作：同一舍入格里的微调不计分</text>
+
+  <g>
+    <rect class="card" x="48" y="100" width="416" height="260" rx="16"/>
+    <text class="label" x="72" y="132">1 帧微调 · same 3-frame bucket</text>
+    <text class="body" x="72" y="162">片段入出点只挪了 1 帧，指纹仍落在同一个 3 帧舍入格里。</text>
+    <rect class="card" x="72" y="184" width="368" height="56" rx="10"/>
+    <text class="num-sm" x="256" y="221" text-anchor="middle">指纹未变</text>
+    <g class="stamp">
+      <rect class="skip-fill" x="148" y="258" width="216" height="44" rx="22"/>
+      <text class="chip-text" x="256" y="286" text-anchor="middle" fill="#b42318">不计分 · 0 次</text>
+    </g>
+  </g>
+
+  <g>
+    <rect class="card" x="496" y="100" width="416" height="260" rx="16"/>
+    <text class="label" x="520" y="132">稳定后再记 · scored after settle</text>
+    <text class="body" x="520" y="162">12 帧修剪、加片段、加标记，或播放头跳转 8 秒。</text>
+    <rect class="card" x="520" y="184" width="368" height="56" rx="10"/>
+    <text class="num-sm" x="704" y="221" text-anchor="middle">指纹变化 · 等稳定</text>
+    <g class="stamp2">
+      <rect class="ok-fill" x="620" y="258" width="168" height="44" rx="22"/>
+      <text class="chip-text" x="704" y="286" text-anchor="middle" fill="#1a7a72">+0.5 米 / 次</text>
+    </g>
+    <text class="note" x="520" y="334">播放头移动 0.1 秒不计。0.1s playhead move ignored.</text>
+  </g>
+  <text class="foot" x="48" y="400">按插件真实计数规则回放时间线快照，不是达芬奇现场录屏。Replay of the plugin scoring rules, not a live Resolve recording.</text>
+</svg>

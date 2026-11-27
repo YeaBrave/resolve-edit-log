@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>达芬奇剪辑记录 — 演示动画</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; background: #f3eee4; color: #1a1612; font: 16px/1.55 ui-sans-serif, system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #161412; color: #ece6da; }
+      p, figcaption { color: #b7b0a4 !important; }
+    }
+    main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 72px; }
+    h1 { font-size: 28px; font-weight: 650; margin: 0 0 4px; letter-spacing: 0.02em; }
+    .sub { margin: 0 0 12px; font-size: 16px; color: #6b6458; }
+    .lang { margin: 0 0 20px; font-size: 14px; }
+    .lang a { color: inherit; }
+    p { color: #4a453c; margin: 0 0 8px; }
+    figure { margin: 32px 0; }
+    object, img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(26,22,18,0.08); background: #faf7f1; }
+    figcaption { margin-top: 10px; color: #6b6458; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>达芬奇剪辑记录</h1>
+    <p class="sub">DaVinci Edit Log — Demo</p>
+    <p class="lang"><a href="../../README.md">中文自述</a> · <a href="../../README.en.md">English</a></p>
+    <p>这四张动画按插件真实计数规则回放时间线快照，用来说明有效操作、今日里程、心流加力和空闲暂停。用浏览器打开本页即可循环播放。这不是达芬奇现场录屏。回放记录见 <a href="../demo/scoring-run-summary.json">scoring-run-summary.json</a>。</p>
+    <p>These four animations replay constructed timeline snapshots through the plugin’s real scoring rules. They are not a live DaVinci Resolve recording.</p>
+    <figure>
+      <object data="valid-edit.svg" type="image/svg+xml">valid-edit</object>
+      <figcaption>有效操作：1 帧微调落在同一 3 帧舍入格里不计分；12 帧修剪、加片段、加标记，以及播放头跳转 8 秒，稳定后各记 0.5 米。播放头移动 0.1 秒不计。</figcaption>
+    </figure>
+    <figure>
+      <object data="mileage.svg" type="image/svg+xml">mileage</object>
+      <figcaption>今日里程 = 有效操作里程 15.7 米 + 有效工作 367 秒（6.1167 分钟），本次回放结果为 21.8167 米。</figcaption>
+    </figure>
+    <figure>
+      <object data="flow.svg" type="image/svg+xml">flow</object>
+      <figcaption>5 分钟内第 30 次有效操作进入心流，第 30、31 次各计 0.6 米（0.5 × 1.2）。工作分钟不乘 1.2。</figcaption>
+    </figure>
+    <figure>
+      <object data="idle-pause.svg" type="image/svg+xml">idle-pause</object>
+      <figcaption>5 分钟无活动后工作时长暂停在 365 秒；播放头移动 1 秒后退出静默，工作时长继续到 367 秒。</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

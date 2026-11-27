@@ -1,0 +1,574 @@
+{
+  "disclaimer": "This is a replay of constructed timeline snapshots through the plugin's real scoring rules. It is not a live DaVinci Resolve screen recording.",
+  "constants": {
+    "EDIT_PLAYHEAD_JUMP_SECONDS": 3,
+    "ACTIVITY_PLAYHEAD_SECONDS": 0.25,
+    "DEDUP_MS": 900,
+    "STRUCTURE_SETTLE_MS": 900,
+    "PLAYHEAD_SETTLE_MS": 1600,
+    "FLOW_WINDOW_MS": 300000,
+    "FLOW_EVENT_THRESHOLD": 30,
+    "SILENCE_TIMEOUT_MS": 300000,
+    "OPERATION_METERS": 0.5,
+    "FLOW_MULTIPLIER": 1.2,
+    "FINGERPRINT_FRAME_THRESHOLD": 3,
+    "FPS": 24,
+    "todayMetersFormula": "operationMeters + workSeconds / 60"
+  },
+  "highlights": {
+    "ignoredOneFrameSameSnapBucket": true,
+    "firstRealEditMeters": 0.5,
+    "operationsToEnterFlow": 30,
+    "flowContribution": 0.6,
+    "silenceAfterMs": 300000,
+    "todayMetersFormula": "operationMeters + workSeconds / 60"
+  },
+  "final": {
+    "operationCount": 31,
+    "operationMeters": 15.7,
+    "workSeconds": 367,
+    "workMinutes": 6.1167,
+    "flowSeconds": 242,
+    "todayMeters": 21.8167,
+    "flow": false,
+    "silent": false,
+    "pendingStructure": false,
+    "pendingPlayhead": false,
+    "eventsInFlowWindow": 0
+  },
+  "keyframes": [
+    {
+      "note": "open-timeline",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 2,
+      "markerCount": 0,
+      "playheadSeconds": 0,
+      "after": {
+        "operationCount": 0,
+        "operationMeters": 0,
+        "workSeconds": 0,
+        "workMinutes": 0,
+        "flowSeconds": 0,
+        "todayMeters": 0,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 0
+      }
+    },
+    {
+      "note": "trim-1-frame-same-snap-bucket-ignore",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 2,
+      "markerCount": 0,
+      "playheadSeconds": 0,
+      "after": {
+        "operationCount": 0,
+        "operationMeters": 0,
+        "workSeconds": 2,
+        "workMinutes": 0.0333,
+        "flowSeconds": 0,
+        "todayMeters": 0.0333,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 0
+      }
+    },
+    {
+      "note": "trim-12-frames-settle",
+      "recorded": true,
+      "contribution": 0.5,
+      "clipCount": 2,
+      "markerCount": 0,
+      "playheadSeconds": 0,
+      "after": {
+        "operationCount": 1,
+        "operationMeters": 0.5,
+        "workSeconds": 4,
+        "workMinutes": 0.0667,
+        "flowSeconds": 0,
+        "todayMeters": 0.5667,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 1
+      }
+    },
+    {
+      "note": "add-clip-settle",
+      "recorded": true,
+      "contribution": 0.5,
+      "clipCount": 3,
+      "markerCount": 0,
+      "playheadSeconds": 0,
+      "after": {
+        "operationCount": 2,
+        "operationMeters": 1,
+        "workSeconds": 6,
+        "workMinutes": 0.1,
+        "flowSeconds": 0,
+        "todayMeters": 1.1,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 2
+      }
+    },
+    {
+      "note": "add-marker-settle",
+      "recorded": true,
+      "contribution": 0.5,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 0,
+      "after": {
+        "operationCount": 3,
+        "operationMeters": 1.5,
+        "workSeconds": 8,
+        "workMinutes": 0.1333,
+        "flowSeconds": 0,
+        "todayMeters": 1.6333,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 3
+      }
+    },
+    {
+      "note": "playhead-jump-8s-settle",
+      "recorded": true,
+      "contribution": 0.5,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8,
+      "after": {
+        "operationCount": 4,
+        "operationMeters": 2,
+        "workSeconds": 11,
+        "workMinutes": 0.1833,
+        "flowSeconds": 0,
+        "todayMeters": 2.1833,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 4
+      }
+    },
+    {
+      "note": "playhead-move-0.1s-ignore",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8.1,
+      "after": {
+        "operationCount": 4,
+        "operationMeters": 2,
+        "workSeconds": 13,
+        "workMinutes": 0.2167,
+        "flowSeconds": 0,
+        "todayMeters": 2.2167,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 4
+      }
+    },
+    {
+      "note": "enter-flow-on-30th-operation",
+      "recorded": true,
+      "contribution": 0.6,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8.1,
+      "after": {
+        "operationCount": 30,
+        "operationMeters": 15.1,
+        "workSeconds": 65,
+        "workMinutes": 1.0833,
+        "flowSeconds": 1,
+        "todayMeters": 16.1833,
+        "flow": true,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 30
+      }
+    },
+    {
+      "note": "edit-while-in-flow",
+      "recorded": true,
+      "contribution": 0.6,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8.1,
+      "after": {
+        "operationCount": 31,
+        "operationMeters": 15.7,
+        "workSeconds": 67,
+        "workMinutes": 1.1167,
+        "flowSeconds": 3,
+        "todayMeters": 16.8167,
+        "flow": true,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 31
+      }
+    },
+    {
+      "note": "work-time-while-in-flow",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8.1,
+      "after": {
+        "operationCount": 31,
+        "operationMeters": 15.7,
+        "workSeconds": 72,
+        "workMinutes": 1.2,
+        "flowSeconds": 8,
+        "todayMeters": 16.9,
+        "flow": true,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 31
+      }
+    },
+    {
+      "note": "five-minutes-idle-enter-silence",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 8.1,
+      "after": {
+        "operationCount": 31,
+        "operationMeters": 15.7,
+        "workSeconds": 365,
+        "workMinutes": 6.0833,
+        "flowSeconds": 242,
+        "todayMeters": 21.7833,
+        "flow": false,
+        "silent": true,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 0
+      }
+    },
+    {
+      "note": "playhead-move-1s-leave-silence",
+      "recorded": false,
+      "contribution": 0,
+      "clipCount": 3,
+      "markerCount": 1,
+      "playheadSeconds": 9.1,
+      "after": {
+        "operationCount": 31,
+        "operationMeters": 15.7,
+        "workSeconds": 367,
+        "workMinutes": 6.1167,
+        "flowSeconds": 242,
+        "todayMeters": 21.8167,
+        "flow": false,
+        "silent": false,
+        "pendingStructure": false,
+        "pendingPlayhead": false,
+        "eventsInFlowWindow": 0
+      }
+    }
+  ],
+  "recordedOperations": [
+    {
+      "tMs": 1768471204000,
+      "note": "trim-12-frames-settle",
+      "contribution": 0.5,
+      "operationCount": 1,
+      "todayMeters": 0.5667,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471206000,
+      "note": "add-clip-settle",
+      "contribution": 0.5,
+      "operationCount": 2,
+      "todayMeters": 1.1,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471208000,
+      "note": "add-marker-settle",
+      "contribution": 0.5,
+      "operationCount": 3,
+      "todayMeters": 1.6333,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471211000,
+      "note": "playhead-jump-8s-settle",
+      "contribution": 0.5,
+      "operationCount": 4,
+      "todayMeters": 2.1833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471215000,
+      "note": "burst-edit-1",
+      "contribution": 0.5,
+      "operationCount": 5,
+      "todayMeters": 2.75,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471217000,
+      "note": "burst-edit-2",
+      "contribution": 0.5,
+      "operationCount": 6,
+      "todayMeters": 3.2833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471219000,
+      "note": "burst-edit-3",
+      "contribution": 0.5,
+      "operationCount": 7,
+      "todayMeters": 3.8167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471221000,
+      "note": "burst-edit-4",
+      "contribution": 0.5,
+      "operationCount": 8,
+      "todayMeters": 4.35,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471223000,
+      "note": "burst-edit-5",
+      "contribution": 0.5,
+      "operationCount": 9,
+      "todayMeters": 4.8833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471225000,
+      "note": "burst-edit-6",
+      "contribution": 0.5,
+      "operationCount": 10,
+      "todayMeters": 5.4167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471227000,
+      "note": "burst-edit-7",
+      "contribution": 0.5,
+      "operationCount": 11,
+      "todayMeters": 5.95,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471229000,
+      "note": "burst-edit-8",
+      "contribution": 0.5,
+      "operationCount": 12,
+      "todayMeters": 6.4833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471231000,
+      "note": "burst-edit-9",
+      "contribution": 0.5,
+      "operationCount": 13,
+      "todayMeters": 7.0167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471233000,
+      "note": "burst-edit-10",
+      "contribution": 0.5,
+      "operationCount": 14,
+      "todayMeters": 7.55,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471235000,
+      "note": "burst-edit-11",
+      "contribution": 0.5,
+      "operationCount": 15,
+      "todayMeters": 8.0833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471237000,
+      "note": "burst-edit-12",
+      "contribution": 0.5,
+      "operationCount": 16,
+      "todayMeters": 8.6167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471239000,
+      "note": "burst-edit-13",
+      "contribution": 0.5,
+      "operationCount": 17,
+      "todayMeters": 9.15,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471241000,
+      "note": "burst-edit-14",
+      "contribution": 0.5,
+      "operationCount": 18,
+      "todayMeters": 9.6833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471243000,
+      "note": "burst-edit-15",
+      "contribution": 0.5,
+      "operationCount": 19,
+      "todayMeters": 10.2167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471245000,
+      "note": "burst-edit-16",
+      "contribution": 0.5,
+      "operationCount": 20,
+      "todayMeters": 10.75,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471247000,
+      "note": "burst-edit-17",
+      "contribution": 0.5,
+      "operationCount": 21,
+      "todayMeters": 11.2833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471249000,
+      "note": "burst-edit-18",
+      "contribution": 0.5,
+      "operationCount": 22,
+      "todayMeters": 11.8167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471251000,
+      "note": "burst-edit-19",
+      "contribution": 0.5,
+      "operationCount": 23,
+      "todayMeters": 12.35,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471253000,
+      "note": "burst-edit-20",
+      "contribution": 0.5,
+      "operationCount": 24,
+      "todayMeters": 12.8833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471255000,
+      "note": "burst-edit-21",
+      "contribution": 0.5,
+      "operationCount": 25,
+      "todayMeters": 13.4167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471257000,
+      "note": "burst-edit-22",
+      "contribution": 0.5,
+      "operationCount": 26,
+      "todayMeters": 13.95,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471259000,
+      "note": "burst-edit-23",
+      "contribution": 0.5,
+      "operationCount": 27,
+      "todayMeters": 14.4833,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471261000,
+      "note": "burst-edit-24",
+      "contribution": 0.5,
+      "operationCount": 28,
+      "todayMeters": 15.0167,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471263000,
+      "note": "burst-edit-25",
+      "contribution": 0.5,
+      "operationCount": 29,
+      "todayMeters": 15.55,
+      "flow": false,
+      "silent": false
+    },
+    {
+      "tMs": 1768471265000,
+      "note": "enter-flow-on-30th-operation",
+      "contribution": 0.6,
+      "operationCount": 30,
+      "todayMeters": 16.1833,
+      "flow": true,
+      "silent": false
+    },
+    {
+      "tMs": 1768471267000,
+      "note": "edit-while-in-flow",
+      "contribution": 0.6,
+      "operationCount": 31,
+      "todayMeters": 16.8167,
+      "flow": true,
+      "silent": false
+    }
+  ]
+}
