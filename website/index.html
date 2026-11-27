@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="剪辑里程表是一个 DaVinci Resolve 流程整合插件，把有效剪辑操作和工作时长换算成今日里程。">
+  <title>剪辑里程表 - 官方下载</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg: #101113;
+      --panel: #17191c;
+      --panel-2: #1d2024;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(230, 184, 0, 0.42);
+      --text: #f8faf9;
+      --muted: #aab4b1;
+      --quiet: #6f7775;
+      --yellow: #e6b800;
+      --yellow-hover: #f1c612;
+      --cyan: #72ded4;
+      --red: #ff5b61;
+      --max: 1120px;
+      --pad: clamp(20px, 5vw, 56px);
+    }
+
+    html {
+      overflow-x: hidden;
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 74% 16%, rgba(102, 215, 203, 0.1), transparent 28%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px) 0 0 / 64px 64px,
+        linear-gradient(180deg, #17191c 0%, #101113 52%, #0c0d0f 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 17, 19, 0.88);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max);
+      min-height: 58px;
+      margin: 0 auto;
+      padding: 0 var(--pad);
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(102, 215, 203, 0.45);
+      border-radius: 7px;
+      background: #171a1d;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      height: 2px;
+      border-radius: 999px;
+    }
+
+    .brand-mark::before {
+      top: 10px;
+      background: var(--cyan);
+    }
+
+    .brand-mark::after {
+      top: 19px;
+      right: 11px;
+      background: var(--yellow);
+    }
+
+    .brand-playhead {
+      position: absolute;
+      top: 6px;
+      bottom: 5px;
+      left: 18px;
+      width: 2px;
+      border-radius: 99px;
+      background: var(--red);
+    }
+
+    .brand-playhead::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--red);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(14px, 2vw, 24px);
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .page-section {
+      min-height: calc(100svh - 58px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+      display: grid;
+      align-items: start;
+      padding: clamp(52px, 8vw, 92px) var(--pad);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: center;
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 760;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--yellow);
+    }
+
+    h1 {
+      font-size: clamp(58px, 8.2vw, 94px);
+      font-weight: 850;
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+      margin-top: 22px;
+      color: #eef6f4;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 680;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.65vw, 18px);
+      line-height: 1.86;
+    }
+
+    .tag-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 13px;
+    }
+
+    .download-area {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 220px));
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 8px;
+      background: var(--yellow);
+      color: #161616;
+      font-size: 16px;
+      font-weight: 780;
+      box-shadow: 0 14px 32px rgba(230, 184, 0, 0.16);
+    }
+
+    .download-button:hover {
+      background: var(--yellow-hover);
+    }
+
+    .download-button[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    .download-note {
+      margin-top: 16px;
+      color: var(--quiet);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .product-shot {
+      position: relative;
+      padding: clamp(10px, 1.4vw, 16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+        #121416;
+      box-shadow:
+        0 44px 100px rgba(0, 0, 0, 0.44),
+        0 0 80px rgba(102, 215, 203, 0.08);
+    }
+
+    .product-shot::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: -1;
+      border-radius: inherit;
+      background: rgba(102, 215, 203, 0.12);
+      filter: blur(42px);
+    }
+
+    .product-shot img {
+      width: 100%;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .details {
+      display: grid;
+      align-items: center;
+      padding: clamp(58px, 8vw, 86px) var(--pad);
+    }
+
+    .details-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(280px, 0.72fr);
+      gap: clamp(26px, 6vw, 80px);
+      align-items: end;
+      margin-bottom: clamp(30px, 5vw, 48px);
+    }
+
+    .section-label {
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 780;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: clamp(34px, 5.5vw, 58px);
+      font-weight: 830;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.85;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--line);
+    }
+
+    .content-card {
+      min-height: 178px;
+      padding: clamp(22px, 3vw, 30px);
+      background: rgba(23, 25, 28, 0.96);
+    }
+
+    .content-card.highlight {
+      border-top: 2px solid var(--yellow);
+    }
+
+    .content-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .content-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.82;
+    }
+
+    .install-guide {
+      margin-top: clamp(28px, 5vw, 44px);
+      scroll-margin-top: 82px;
+    }
+
+    .install-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .install-head h3 {
+      color: var(--text);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      font-weight: 820;
+    }
+
+    .install-head p {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .install-primer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--line);
+    }
+
+    .primer-card {
+      min-height: 128px;
+      padding: 22px;
+      background: #141619;
+    }
+
+    .primer-card span {
+      display: block;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 780;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .primer-card strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 780;
+    }
+
+    .primer-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 22px);
+      margin-top: clamp(18px, 3vw, 26px);
+    }
+
+    .platform-card {
+      padding: clamp(24px, 3vw, 32px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      background: rgba(20, 22, 25, 0.98);
+    }
+
+    .platform-card h4 {
+      color: var(--yellow);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 820;
+    }
+
+    .platform-card ol {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: clamp(18px, 3vw, 26px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: var(--line);
+    }
+
+    .issue-card {
+      padding: 22px;
+      background:
+        linear-gradient(90deg, rgba(230, 184, 0, 0.085), rgba(102, 215, 203, 0.035)),
+        #141619;
+    }
+
+    .issue-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .issue-card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .guide-details {
+      margin-top: clamp(18px, 3vw, 26px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--line);
+    }
+
+    .guide-details details {
+      background: #141619;
+    }
+
+    .guide-details details + details {
+      border-top: 1px solid var(--line);
+    }
+
+    .guide-details summary {
+      display: grid;
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      padding: 19px 22px;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .guide-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-details summary strong {
+      color: var(--yellow);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .guide-details summary span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .guide-details summary::after {
+      content: "+";
+      justify-self: end;
+      color: var(--yellow);
+      font-size: 20px;
+      line-height: 1;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .guide-details details[open] summary::after {
+      content: "−";
+    }
+
+    .details-body {
+      display: grid;
+      gap: 12px;
+      padding: 0 22px 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .details-body code {
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      color: #dffaf6;
+      background: rgba(255, 255, 255, 0.045);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .sample-tree {
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.72;
+    }
+
+    .mini-spec {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--line);
+    }
+
+    .mini-spec div {
+      min-height: 118px;
+      padding: 22px;
+      background: #141619;
+    }
+
+    .mini-spec span {
+      display: block;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 780;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mini-spec p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    footer {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 22px var(--pad) 34px;
+      color: var(--quiet);
+      font-size: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner,
+      .section-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        align-items: start;
+        min-height: auto;
+      }
+
+      .product-shot {
+        max-width: 680px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .site-header {
+        position: static;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .page-section {
+        min-height: auto;
+      }
+
+      .hero,
+      .details {
+        padding-top: 54px;
+        padding-bottom: 58px;
+      }
+
+      .kicker {
+        align-items: flex-start;
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .kicker::before {
+        margin-top: 8px;
+        width: 34px;
+      }
+
+      h1 {
+        font-size: clamp(46px, 15vw, 58px);
+      }
+
+      h2 {
+        font-size: clamp(30px, 10vw, 40px);
+        overflow-wrap: anywhere;
+      }
+
+      .hero-subtitle {
+        font-size: 22px;
+      }
+
+      .hero-desc,
+      .section-lead {
+        font-size: 15px;
+      }
+
+      .download-area {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .download-button {
+        width: 100%;
+      }
+
+      .content-grid,
+      .install-primer,
+      .platform-grid,
+      .issue-grid,
+      .mini-spec {
+        grid-template-columns: 1fr;
+      }
+
+      .install-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .content-card,
+      .platform-card,
+      .primer-card,
+      .issue-card,
+      .mini-spec div {
+        min-height: 0;
+      }
+
+      .guide-details summary {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .guide-details summary::after {
+        grid-column: 1;
+        grid-row: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="剪辑里程表首页">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-playhead"></span></span>
+        <span>剪辑里程表</span>
+      </a>
+      <div class="nav-links">
+        <a href="#top">下载</a>
+        <a href="#details">说明</a>
+        <a href="#install">安装指南</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="page-section hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">DaVinci Resolve Workflow Integration</p>
+          <h1 id="hero-title">剪辑里程表</h1>
+          <p class="hero-subtitle">量化你的创意时间</p>
+          <p class="hero-desc">一个给剪辑师用的达芬奇流程整合插件。它把有效剪辑操作、工作时长和心流状态换算成今天在时间线上修过的路。</p>
+          <div class="tag-line" aria-label="版本与平台信息">
+            <span class="tag">macOS 正式版</span>
+            <span class="tag">Windows 正式版</span>
+            <span class="tag">本地统计 · 不改工程</span>
+          </div>
+          <div class="download-area" aria-label="下载入口">
+            <a class="download-button" href="downloads/%E5%89%AA%E8%BE%91%E9%87%8C%E7%A8%8B%E8%A1%A8mac%E7%89%88.zip" download>下载 macOS 版</a>
+            <a class="download-button" href="downloads/%E5%89%AA%E8%BE%91%E9%87%8C%E7%A8%8B%E8%A1%A8windows%E7%89%88.zip" download>下载 Windows 版</a>
+          </div>
+          <div class="download-note">
+            <p>正式版下载 · 完全免费 · 打开就用</p>
+            <p>安装前先关闭达芬奇。遇到打不开、白屏或闪退，先看右上角安装指南。</p>
+          </div>
+        </div>
+
+        <figure class="product-shot">
+          <img src="assets/software-ui.png" alt="剪辑里程表插件软件界面截图" width="1280" height="1544">
+        </figure>
+      </div>
+    </section>
+
+    <section id="details" class="page-section details" aria-labelledby="details-title">
+      <div class="details-inner">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Product Notes</p>
+            <h2 id="details-title">只统计真正动过的时间线。</h2>
+          </div>
+          <p class="section-lead">剪辑里程表不替代项目管理工具，也不评价作品好坏。它只做一件事：把今天真实发生的剪辑动作，变成一个更有体感的里程数字。</p>
+        </div>
+
+        <div class="content-grid" aria-label="插件能力说明">
+          <article class="content-card highlight">
+            <strong>有效操作计数</strong>
+            <p>读取当前项目和时间线，比较视频、音频、字幕轨道以及标记点变化。剪断、移动、替换、删除和新增片段会进入判定。</p>
+          </article>
+          <article class="content-card">
+            <strong>防误触与防刷次数</strong>
+            <p>连续拖动片段或播放头时，不会一路累加。时间线停稳后再结算，轻微吸附和抖动会被过滤。</p>
+          </article>
+          <article class="content-card">
+            <strong>工作时长与静默暂停</strong>
+            <p>打开项目和时间线后才累计工作时长。长时间没有有效活动会进入静默暂停，避免挂机把里程刷高。</p>
+          </article>
+          <article class="content-card">
+            <strong>历史记录与本地数据</strong>
+            <p>今日里程、历史记录、连续出勤和窗口设置保存在本机 localStorage，不上传，也不会写入达芬奇工程文件。</p>
+          </article>
+        </div>
+
+        <section id="install" class="install-guide" aria-labelledby="install-title">
+          <div class="install-head">
+            <h3 id="install-title">安装指南</h3>
+            <p>剪辑里程表属于 DaVinci Resolve Workflow Integration 插件。安装本身很简单，真正需要注意的是达芬奇版本、系统权限和 Windows 组件兼容。</p>
+          </div>
+
+          <div class="install-primer" aria-label="安装前确认">
+            <div class="primer-card">
+              <span>01</span>
+              <strong>先退出达芬奇</strong>
+              <p>安装、升级或卸载前先关闭 DaVinci Resolve，安装完成后重新打开。</p>
+            </div>
+            <div class="primer-card">
+              <span>02</span>
+              <strong>优先一键安装</strong>
+              <p>普通用户直接用 macOS / Windows 安装包。手动路径放在高级排查里。</p>
+            </div>
+            <div class="primer-card">
+              <span>03</span>
+              <strong>从菜单打开</strong>
+              <p>安装后进入“工作区 > 流程整合 > 剪辑里程表”。</p>
+            </div>
+          </div>
+
+          <div class="platform-grid" aria-label="macOS 和 Windows 安装步骤">
+            <article class="platform-card">
+              <h4>macOS</h4>
+              <ol>
+                <li>下载 macOS 安装包到本地，确认达芬奇已经关闭。</li>
+                <li>运行安装包，根据引导完成安装。若提示损坏或无法打开，按发布包里的 macOS 提示处理。</li>
+                <li>重新打开达芬奇，从“工作区 > 流程整合 > 剪辑里程表”启动。</li>
+              </ol>
+            </article>
+
+            <article class="platform-card">
+              <h4>Windows</h4>
+              <ol>
+                <li>下载 Windows 安装包到本地，确认达芬奇已经关闭。</li>
+                <li>解压后运行剪辑里程表 Windows 安装程序，根据引导完成安装。</li>
+                <li>重新打开达芬奇，从“工作区 > 流程整合 > 剪辑里程表”启动。</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="issue-grid" aria-label="常见兼容问题">
+            <article class="issue-card">
+              <strong>macOS 看不到插件或无法读取项目</strong>
+              <p>优先使用 Blackmagic Design 官网版 DaVinci Resolve Studio。App Store 版可能缺少流程整合能力。若无法读取项目，在“系统设置 > 隐私与安全性”里给达芬奇开启必要的磁盘访问权限。</p>
+            </article>
+            <article class="issue-card">
+              <strong>Windows 白屏、闪退或打不开</strong>
+              <p>这通常不是安装步骤问题，而是系统 DLL 组件和达芬奇流程整合依赖不匹配。先验证达芬奇官方 SamplePlugin；官方示例也闪退时，优先升级达芬奇或排查系统组件。</p>
+            </article>
+          </div>
+
+          <div class="guide-details" aria-label="高级安装与排查">
+            <details>
+              <summary>
+                <strong>手动安装路径</strong>
+                <span>一键安装失败，或需要确认文件是否安装到位时展开。</span>
+              </summary>
+              <div class="details-body">
+                <p>把 <code>com.shortvideo.odometer</code> 放进对应的 <code>Workflow Integration Plugins</code> 目录，然后重启达芬奇。</p>
+                <code>macOS: /Library/Application Support/Blackmagic Design/DaVinci Resolve/Workflow Integration Plugins/com.shortvideo.odometer</code>
+                <code>Windows: %PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\Workflow Integration Plugins\com.shortvideo.odometer</code>
+                <p>macOS 可以在访达选择“前往 > 前往文件夹”后粘贴路径。Windows 的 <code>%PROGRAMDATA%</code> 可以直接粘贴到资源管理器地址栏。</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <strong>升级与卸载</strong>
+                <span>升级前建议先删除旧版本，避免旧文件残留。</span>
+              </summary>
+              <div class="details-body">
+                <p>关闭剪辑里程表插件窗口和 DaVinci Resolve，然后删除安装目录里的 <code>com.shortvideo.odometer</code> 文件夹。删除后重启达芬奇即可完成卸载。</p>
+                <p>安装新版前，建议确认旧版本目录已经不存在。</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <strong>Windows 官方示例验证</strong>
+                <span>用来判断问题在插件，还是在达芬奇流程整合环境。</span>
+              </summary>
+              <div class="details-body">
+                <p>在达芬奇菜单选择“帮助 > 文档 > 开发人员”，打开开发文档后进入 <code>Workflow Integrations/Examples</code>，通常会看到：</p>
+                <div class="sample-tree">Examples<br>├─ SamplePlugin（出错常表现为闪退）<br>└─ CompatibleSamplePlugin（出错常表现为白屏）</div>
+                <p>把示例插件复制到 Windows 插件目录后重启达芬奇验证。如果官方示例也打不开，问题多半不在剪辑里程表本身。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <div class="mini-spec" aria-label="兼容说明">
+          <div>
+            <span>macOS</span>
+            <p>建议 macOS 12 及以上，优先使用 Blackmagic 官网版 DaVinci Resolve Studio。</p>
+          </div>
+          <div>
+            <span>Windows</span>
+            <p>Windows 10 及以上正式支持。若官方 SamplePlugin 都无法打开，需要先排查系统组件。</p>
+          </div>
+          <div>
+            <span>单位说明</span>
+            <p>米和公里是插件里的趣味统计单位，用来量化剪辑进度，不代表真实物理距离。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>v1.0.0 · 剪辑里程表</p>
+  </footer>
+</body>
+</html>

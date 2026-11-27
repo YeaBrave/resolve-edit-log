@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>剪辑里程表</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20260517-wide-scale">
+</head>
+<body class="fixed-scale-ui">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-strip">
+        <button id="infoButton" class="info-top-button" type="button" title="算法说明" aria-label="算法说明">
+          <span aria-hidden="true">i</span>
+        </button>
+        <div class="title-lockup">
+          <div class="app-logo" aria-hidden="true">
+            <span class="logo-playhead"></span>
+            <span class="logo-cut"></span>
+          </div>
+          <div>
+            <h1>剪辑里程表</h1>
+            <p id="connectionLabel">请打开一个项目开始计时</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="window-tools">
+        <button id="pinButton" class="icon-button" type="button" title="固定在最前" aria-label="固定在最前" aria-pressed="false">📌</button>
+        <label class="opacity-control" title="窗口透明度">
+          <span>透明度</span>
+          <input id="opacitySlider" type="range" min="35" max="100" value="92">
+          <strong id="opacityValue">92%</strong>
+        </label>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="gauge-wrap" aria-label="今日剪辑里程">
+        <div id="progressRing" class="edit-meter" style="--playback-progress: 0%; --playback-scale: 0">
+          <div class="meter-screen">
+            <div class="meter-copy">
+              <div class="meter-label">今日里程</div>
+              <div id="distanceValue" class="distance-value">0米</div>
+              <div id="narrativeText" class="distance-subtitle">相当于在时间线上修了0米的路</div>
+            </div>
+            <div id="timelineScrubber" class="timeline-visual" role="slider" aria-label="预览时间线播放头" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <span class="timeline-base"></span>
+              <span class="timeline-progress"></span>
+              <span class="timeline-playhead"></span>
+              <span id="timelineToast" class="timeline-toast" aria-live="polite"></span>
+              <span class="clip clip-a"></span>
+              <span class="clip clip-b"></span>
+              <span class="clip clip-c"></span>
+              <span class="clip clip-d"></span>
+              <span class="clip clip-e"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="今日统计">
+        <div class="stat-row">
+          <span>✂️ 今日操作</span>
+          <strong id="operationsValue">0 次</strong>
+        </div>
+        <div class="stat-row">
+          <span>⏱️ 工作时长</span>
+          <strong id="workTimeValue">0 分钟</strong>
+        </div>
+        <div class="stat-row">
+          <span>🛣️ 本周里程</span>
+          <strong id="weekDistanceValue">0米</strong>
+        </div>
+        <div class="stat-row">
+          <span>🔥 连续出勤</span>
+          <strong id="streakValue">0 天</strong>
+        </div>
+        <div class="stat-row">
+          <span>🖱️ 面板探索</span>
+          <strong id="mouseMetersValue">0米</strong>
+        </div>
+        <div class="stat-row">
+          <span>🕒 当前时间</span>
+          <strong id="currentTimeValue">00:00:00</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="resetButton" class="action-button" type="button">重置</button>
+      <button id="historyButton" class="action-button" type="button">历史</button>
+    </footer>
+
+    <div id="silentPauseNotice" class="silent-pause-notice" aria-live="polite" aria-hidden="true">
+      <strong>静默暂停</strong>
+      <span>创意不散 里程不断</span>
+    </div>
+
+    <div id="overlay" class="overlay" hidden>
+      <section id="historyPanel" class="floating-panel history-panel" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+        <header class="panel-header">
+          <h2 id="historyTitle">剪辑里程表 · 历史记录</h2>
+          <button id="historyCloseButton" class="mini-icon-button" type="button" title="关闭" aria-label="关闭">✕</button>
+        </header>
+        <div id="historyList" class="history-list"></div>
+        <p class="panel-footnote">仅保留最近15天</p>
+      </section>
+
+      <section id="infoPanel" class="floating-panel info-panel" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+        <header class="panel-header">
+          <h2 id="infoTitle">算法说明</h2>
+          <button id="infoCloseButton" class="mini-icon-button" type="button" title="关闭" aria-label="关闭">✕</button>
+        </header>
+        <div class="info-copy">
+          <p class="info-lead">剪辑里程表会把你今天在时间线上的有效剪辑行为，换算成一段“修过的路”。它只做趣味统计，不影响达芬奇工程。</p>
+
+          <div class="formula-card" aria-label="里程计算公式">
+            <div>
+              <span>有效操作</span>
+              <strong>每次 0.5 米</strong>
+            </div>
+            <div>
+              <span>有效工作</span>
+              <strong>每分钟 1 米</strong>
+            </div>
+            <div>
+              <span>心流状态</span>
+              <strong>操作里程 × 1.2</strong>
+            </div>
+          </div>
+
+          <section class="info-section" aria-label="什么会被记录">
+            <h3>什么会算作一次操作</h3>
+            <ul class="info-list">
+              <li>剪断、移动、替换、删除或新增片段，导致时间线内容发生变化。</li>
+              <li>新增、删除或调整时间线标记点。</li>
+              <li>播放头出现明显跳转，例如从一段素材快速跳到另一段素材。</li>
+            </ul>
+          </section>
+
+          <section class="info-section" aria-label="防刷分规则">
+            <h3>怎样避免误记和刷次数</h3>
+            <ul class="info-list">
+              <li>同一小段时间里发生多种变化，会合并成一次有效操作。</li>
+              <li>按住片段或播放头连续拖动时，不会一路累加；时间线停稳后最多结算一次。</li>
+              <li>自动吸附、轻微抖动这类很小的位移会被过滤，避免把误差当成剪辑动作。</li>
+            </ul>
+          </section>
+
+          <section class="info-section" aria-label="计时规则">
+            <h3>工作时长怎么算</h3>
+            <p>打开项目和时间线后才会累计工作时长。超过 5 分钟没有检测到剪辑活动时，会进入静默暂停；再次操作或移动插件界面后继续记录。</p>
+          </section>
+
+          <section class="info-section" aria-label="辅助数据">
+            <h3>面板探索是什么</h3>
+            <p>它只统计鼠标在这个插件窗口里的移动距离。每移动 100 像素约等于 1 米，独立显示，不计入今日主里程。</p>
+          </section>
+
+          <p class="info-note">这里的“米”和“公里”是剪辑里程表的趣味单位，不是真实物理距离。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/storage.js?v=20260517-wide-scale"></script>
+  <script src="js/playhead-copy.js?v=20260517-wide-scale"></script>
+  <script src="js/odometer.js?v=20260517-wide-scale"></script>
+</body>
+</html>

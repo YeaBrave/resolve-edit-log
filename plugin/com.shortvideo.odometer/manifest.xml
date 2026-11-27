@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlackmagicDesign>
+    <Plugin>
+        <Id>com.shortvideo.odometer</Id>
+        <Name>剪辑里程表</Name>
+        <Version>1.0.0</Version>
+        <Description>用心流识别、有效工作时长和历史记录换算今天在时间线上修了多少路。</Description>
+        <FilePath>main.js</FilePath>
+    </Plugin>
+</BlackmagicDesign>

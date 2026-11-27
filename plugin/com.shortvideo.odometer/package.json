@@ -1,0 +1,10 @@
+{
+  "name": "short-video-edit-odometer",
+  "version": "1.0.0",
+  "description": "DaVinci Resolve Studio workflow integration plugin with flow-aware edit mileage, history, and playful narration.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "private": true
+}

@@ -1,0 +1,12 @@
+本插件不包含官方桥接库 WorkflowIntegration.node。
+This plugin does not include the official WorkflowIntegration.node bridge.
+
+请从已安装的 DaVinci Resolve 官方示例中拷贝该文件到本目录，与 manifest.xml、main.js 放在一起，否则插件无法运行。
+Copy it from DaVinci Resolve: Help > Documentation > Developer > Workflow Integrations/Examples/SamplePlugin/
+Use the file for the current platform. Do not mix macOS and Windows builds.
+
+macOS 安装目录:
+/Library/Application Support/Blackmagic Design/DaVinci Resolve/Workflow Integration Plugins/com.shortvideo.odometer/
+
+Windows 安装目录:
+%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\Workflow Integration Plugins\com.shortvideo.odometer\
